@@ -1,5 +1,10 @@
 # Paso 8. Usuarios de prueba y permisos de reconciliación
 
+<sub>Paso 8 de 8 · [Índice](../README.md#pasos)</sub>
+
+> [!WARNING]
+> Cada usuario de prueba va en un solo grupo de rol. Si queda en dos, CyberArk le suma los permisos de ambos.
+
 ## Usuarios de prueba
 
 Para probar cada rol de CyberArk creé un usuario por grupo, en `OU=Usuarios`. Cada uno va en un solo grupo de rol: si un usuario queda en dos, CyberArk le da la suma de permisos, y un usuario normal que además esté en auditores puede ver las cuentas de todos los safes.
@@ -55,6 +60,9 @@ dsacls "CN=adm_servidores,OU=CuentasServicio,OU=IDIRA,DC=o2security,DC=com" | Se
 
 Cada usuario quedó habilitado y en su grupo, y `svc_cyb_reconcile` tiene los tres permisos sobre `adm_servidores`.
 
-![Creación de los usuarios de prueba](../img/08-creacion-usuarios.png)
+<p align="center"><img src="../img/08-creacion-usuarios.png" width="820" alt="Creación de los usuarios de prueba"><br><sub>Creación de los usuarios de prueba</sub></p>
+<p align="center"><img src="../img/08-verificacion.png" width="820" alt="Verificación de usuarios y permisos"><br><sub>Verificación de usuarios y permisos</sub></p>
 
-![Verificación de usuarios y permisos](../img/08-verificacion.png)
+---
+
+<sub>[← Política de contraseñas y cuentas técnicas del PAM](07-cuentas-tecnicas.md) · [Índice](../README.md#pasos) · [Hallazgos →](../HALLAZGOS.md)</sub>

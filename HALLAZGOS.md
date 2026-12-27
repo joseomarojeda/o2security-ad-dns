@@ -1,5 +1,7 @@
 # Hallazgos y dificultades
 
+<sub>[← Volver al índice](README.md#hallazgos)</sub>
+
 Aquí voy anotando lo que no salió a la primera, qué lo causó y cómo lo resolví.
 
 | # | Paso | Qué pasó | Causa | Solución |

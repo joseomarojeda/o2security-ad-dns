@@ -1,11 +1,15 @@
 # Paso 4. Configuración y verificación del DNS
 
+<sub>Paso 4 de 8 · [Índice](../README.md#pasos)</sub>
+
+> [!TIP]
+> Antes de publicar capturas de DNS revisa que no aparezca una IPv6 global de tu conexión. Ver [hallazgo #3](../HALLAZGOS.md#3-cuidar-qué-datos-salen-en-las-capturas).
+
 ## Zonas creadas
 
 Al promover el servidor, el asistente creó la zona de búsqueda directa `o2security.com` integrada en Active Directory, con los registros SRV (`_msdcs`, `_sites`, `_tcp`, `_udp`) que usan los equipos para encontrar el controlador de dominio. También quedó la zona inversa `100.168.192.in-addr.arpa` para la red `192.168.100.0/24`.
 
-![Zonas DNS](../img/04-zonas-dns.png)
-
+<p align="center"><img src="../img/04-zonas-dns.png" width="820" alt="Zonas DNS"><br><sub>Zonas DNS</sub></p>
 ## Reenviadores (forwarders)
 
 El DNS del dominio responde por la zona `O2SECURITY.COM`. Cuando un equipo pregunta por un nombre de internet, el servidor reenvía la consulta a los reenviadores. Puse cuatro DNS públicos de proveedores distintos, así si uno deja de contestar el servidor pasa al siguiente.
@@ -29,8 +33,7 @@ Si la red del laboratorio bloquea la salida directa a DNS públicos, la alternat
 4. Escribir cada IP y dar Enter. Cada IP debe validarse con su nombre y una palomita.
 5. Aceptar y Aplicar.
 
-![Reenviadores configurados](../img/04-reenviadores.png)
-
+<p align="center"><img src="../img/04-reenviadores.png" width="820" alt="Reenviadores configurados"><br><sub>Reenviadores configurados</sub></p>
 ### Comando equivalente en PowerShell
 
 ```powershell
@@ -52,8 +55,7 @@ Después de la promoción, la tarjeta `Ethernet0` quedó apuntando a la IP del m
 Get-DnsClientServerAddress -InterfaceAlias "Ethernet0" -AddressFamily IPv4
 ```
 
-![DNS de la tarjeta de red](../img/04-dns-cliente.png)
-
+<p align="center"><img src="../img/04-dns-cliente.png" width="820" alt="DNS de la tarjeta de red"><br><sub>DNS de la tarjeta de red</sub></p>
 ## Pruebas de resolución
 
 Para dar por terminado el DNS probé cuatro cosas: que el dominio resuelva a la IP del DC, que exista el registro SRV con el que los equipos encuentran el controlador de dominio, que salga a internet por los reenviadores y que la zona inversa responda.
@@ -74,6 +76,9 @@ Resolve-DnsName 192.168.100.30
 
 Las IPv6 que aparecen en la consulta de `www.microsoft.com` (`2600:1404:...`) son de la red de Akamai, no de mi conexión. La consulta del dominio solo devolvió IPv4, así que el DC no tiene registrada ninguna IPv6 global (ver hallazgo #3).
 
-![Pruebas de resolución](../img/04-pruebas-resolucion.png)
+<p align="center"><img src="../img/04-pruebas-resolucion.png" width="820" alt="Pruebas de resolución"><br><sub>Pruebas de resolución</sub></p>
+<p align="center"><img src="../img/04-resolucion-ipv4.png" width="820" alt="Resolución del dominio solo IPv4"><br><sub>Resolución del dominio solo IPv4</sub></p>
 
-![Resolución del dominio solo IPv4](../img/04-resolucion-ipv4.png)
+---
+
+<sub>[← Promoción a controlador de dominio](03-promocion-dc.md) · [Índice](../README.md#pasos) · [Unidad organizativa IDIRA →](05-ou-idira.md)</sub>

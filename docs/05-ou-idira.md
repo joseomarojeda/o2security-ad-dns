@@ -1,5 +1,10 @@
 # Paso 5. Unidad organizativa IDIRA
 
+<sub>Paso 5 de 8 · [Índice](../README.md#pasos)</sub>
+
+> [!NOTE]
+> Si la columna de protección sale vacía, falta `-Properties`. Ver [hallazgo #4](../HALLAZGOS.md#4-columna-de-protección-vacía-al-verificar-las-ou).
+
 Los objetos que va a administrar el PAM los separé del resto del dominio en una unidad organizativa propia, `IDIRA`. Tenerlos aparte permite aplicar GPO y delegar permisos solo sobre esa parte, sin tocar los contenedores predeterminados (`Users`, `Computers`), a los que no se les pueden ligar GPO.
 
 ```
@@ -36,8 +41,10 @@ Get-ADOrganizationalUnit -SearchBase "OU=IDIRA,DC=o2security,DC=com" -Filter * -
 
 La primera vez lo ejecuté sin `-Properties` y la columna de protección salió vacía (ver hallazgo #4). Con la propiedad pedida, las tres OU aparecen protegidas.
 
-![Verificación de la protección](../img/05-verificacion-proteccion.png)
+<p align="center"><img src="../img/05-verificacion-proteccion.png" width="820" alt="Verificación de la protección"><br><sub>Verificación de la protección</sub></p>
+<p align="center"><img src="../img/05-creacion-ous.png" width="820" alt="Creación de las OU por PowerShell"><br><sub>Creación de las OU por PowerShell</sub></p>
+<p align="center"><img src="../img/05-ou-idira.png" width="820" alt="Estructura de la OU IDIRA en la consola"><br><sub>Estructura de la OU IDIRA en la consola</sub></p>
 
-![Creación de las OU por PowerShell](../img/05-creacion-ous.png)
+---
 
-![Estructura de la OU IDIRA en la consola](../img/05-ou-idira.png)
+<sub>[← Configuración y verificación del DNS](04-configuracion-dns.md) · [Índice](../README.md#pasos) · [OU y grupos de seguridad para el PAM →](06-grupos-pam.md)</sub>

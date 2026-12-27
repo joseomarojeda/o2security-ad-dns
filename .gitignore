@@ -1,0 +1,13 @@
+# Credenciales y secretos que nunca deben subirse
+*.cred
+*.key
+*.pfx
+*.pem
+user.ini
+*.secret
+contraseñas*
+passwords*
+# Archivos del sistema
+Thumbs.db
+desktop.ini
+.DS_Store

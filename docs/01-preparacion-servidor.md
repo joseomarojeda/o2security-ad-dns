@@ -1,5 +1,10 @@
 # Paso 1. Preparación del servidor
 
+<sub>Paso 1 de 8 · [Índice](../README.md#pasos)</sub>
+
+> [!NOTE]
+> En este paso salieron dos hallazgos: la hora desfasada del servidor ([#1](../HALLAZGOS.md#1-hora-incorrecta-después-de-configurar-la-zona-horaria)) y el nombre de más de 15 caracteres ([#2](../HALLAZGOS.md#2-nombre-del-servidor-demasiado-largo)).
+
 Antes de instalar cualquier rol, el servidor necesita un nombre definitivo y una IP fija. Un controlador de dominio con IP por DHCP es mala idea: si la dirección cambia, los clientes dejan de encontrar el DNS y con eso se cae todo el dominio. El nombre también conviene dejarlo desde ahora, porque cambiarlo después de promover el servidor es más complicado.
 
 ## Configuración aplicada
@@ -54,6 +59,9 @@ Get-NetIPConfiguration
 
 `hostname` debe devolver `O2SECURITYDC01` y la configuración de red debe mostrar la IP `192.168.100.30` con su puerta de enlace.
 
-![Verificación del paso 1](../img/01-verificacion-red.png)
-
+<p align="center"><img src="../img/01-verificacion-red.png" width="820" alt="Verificación del paso 1"><br><sub>Verificación del paso 1</sub></p>
 En esta captura el equipo todavía se llamaba `O2CIBERSECURITYDC01`. Después lo renombré a `O2SECURITYDC01` porque el primer nombre pasaba de 15 caracteres (ver hallazgo #2).
+
+---
+
+<sub>[← Inicio](../README.md) · [Índice](../README.md#pasos) · [Instalación de los roles AD DS y DNS →](02-instalacion-roles.md)</sub>

@@ -1,5 +1,7 @@
 # Paso 2. Instalación de los roles AD DS y DNS
 
+<sub>Paso 2 de 8 · [Índice](../README.md#pasos)</sub>
+
 En este paso solo se instalan los binarios de Active Directory Domain Services (AD DS) y del servidor DNS. El servidor todavía no es controlador de dominio; eso pasa en el paso 3, cuando se crea el bosque `O2SECURITY.COM`.
 
 Instalo los dos roles juntos porque el DNS va integrado con Active Directory: las zonas del dominio se guardan dentro de AD y se replican con él. Lo hice desde la interfaz gráfica y abajo dejo el comando equivalente en PowerShell.
@@ -32,3 +34,7 @@ Get-WindowsFeature -Name AD-Domain-Services, DNS
 ```
 
 Los dos roles deben aparecer con `[X]` y en estado `Installed`. La salida está en la primera captura del paso 3.
+
+---
+
+<sub>[← Preparación del servidor](01-preparacion-servidor.md) · [Índice](../README.md#pasos) · [Promoción a controlador de dominio →](03-promocion-dc.md)</sub>

@@ -1,5 +1,10 @@
 # Paso 7. Política de contraseñas y cuentas técnicas del PAM
 
+<sub>Paso 7 de 8 · [Índice](../README.md#pasos)</sub>
+
+> [!IMPORTANT]
+> Las contraseñas no pueden incluir partes del nombre de la cuenta. Si una sale rechazada, la cuenta queda deshabilitada y hay que resetearla con `Set-ADAccountPassword`.
+
 ## Edad mínima de la contraseña
 
 De fábrica, el dominio no deja cambiar una contraseña más de una vez al día (`MinPasswordAge` de 1 día). CyberArk cambia las contraseñas de las cuentas que custodia con su componente CPM, y si una contraseña se puso hoy, el CPM no puede volver a cambiarla hasta mañana. Por eso la dejé en cero.
@@ -11,8 +16,7 @@ Get-ADDefaultDomainPasswordPolicy
 
 `MinPasswordAge` quedó en `00:00:00`. El resto de la política se quedó con los valores de fábrica: vigencia máxima de 42 días, longitud mínima de 7 y complejidad activada.
 
-![Política de contraseñas](../img/07-politica-contrasenas.png)
-
+<p align="center"><img src="../img/07-politica-contrasenas.png" width="820" alt="Política de contraseñas"><br><sub>Política de contraseñas</sub></p>
 ## Cuentas técnicas
 
 Estas cuentas no son de personas: las usa CyberArk para funcionar o las administra. Van en `OU=CuentasServicio`, separadas de los usuarios, para poder auditarlas y aplicarles políticas propias.
@@ -56,10 +60,11 @@ Get-ADGroupMember Srv_Admins | Select-Object Name
 
 Las cinco cuentas quedaron habilitadas y con la contraseña sin vencimiento, con `cyberark.admin` dentro de `CyberArk_Admins` y `adm_servidores` dentro de `Srv_Admins`.
 
-![Creación de las cuentas](../img/07-creacion-cuentas.png)
+<p align="center"><img src="../img/07-creacion-cuentas.png" width="820" alt="Creación de las cuentas"><br><sub>Creación de las cuentas</sub></p>
+<p align="center"><img src="../img/07-membresias.png" width="820" alt="Membresías de grupo"><br><sub>Membresías de grupo</sub></p>
+<p align="center"><img src="../img/07-verificacion-cuentas.png" width="820" alt="Verificación de las cuentas técnicas"><br><sub>Verificación de las cuentas técnicas</sub></p>
+<p align="center"><img src="../img/07-membresia-srv-admins.png" width="820" alt="Membresía de Srv_Admins"><br><sub>Membresía de Srv_Admins</sub></p>
 
-![Membresías de grupo](../img/07-membresias.png)
+---
 
-![Verificación de las cuentas técnicas](../img/07-verificacion-cuentas.png)
-
-![Membresía de Srv_Admins](../img/07-membresia-srv-admins.png)
+<sub>[← OU y grupos de seguridad para el PAM](06-grupos-pam.md) · [Índice](../README.md#pasos) · [Usuarios de prueba y permisos de reconciliación →](08-usuarios-prueba.md)</sub>

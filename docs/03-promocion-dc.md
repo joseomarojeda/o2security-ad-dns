@@ -1,5 +1,7 @@
 # Paso 3. Promoción a controlador de dominio
 
+<sub>Paso 3 de 8 · [Índice](../README.md#pasos)</sub>
+
 Con los roles instalados, el siguiente paso fue convertir el servidor en el primer controlador de dominio de un bosque nuevo llamado `O2SECURITY.COM`. Lo hice con el asistente que aparece en el Administrador del servidor al terminar la instalación de roles.
 
 ## Procedimiento en el asistente
@@ -43,12 +45,14 @@ Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode, PDCEmulator
 Get-ADDomainController | Select-Object Name, Domain, IPv4Address, IsGlobalCatalog
 ```
 
-![Roles instalados y dominio creado](../img/03-verificacion-dominio.png)
-
+<p align="center"><img src="../img/03-verificacion-dominio.png" width="820" alt="Roles instalados y dominio creado"><br><sub>Roles instalados y dominio creado</sub></p>
 En la consola Usuarios y equipos de Active Directory aparece el dominio con sus contenedores predeterminados y el servidor dentro de Domain Controllers como catálogo global.
 
-![Consola de Usuarios y equipos de Active Directory](../img/03-consola-aduc.png)
-
+<p align="center"><img src="../img/03-consola-aduc.png" width="820" alt="Consola de Usuarios y equipos de Active Directory"><br><sub>Consola de Usuarios y equipos de Active Directory</sub></p>
 En el Administrador del servidor los roles AD DS y DNS aparecen sin alertas.
 
-![Panel del Administrador del servidor](../img/03-server-manager.png)
+<p align="center"><img src="../img/03-server-manager.png" width="820" alt="Panel del Administrador del servidor"><br><sub>Panel del Administrador del servidor</sub></p>
+
+---
+
+<sub>[← Instalación de los roles AD DS y DNS](02-instalacion-roles.md) · [Índice](../README.md#pasos) · [Configuración y verificación del DNS →](04-configuracion-dns.md)</sub>

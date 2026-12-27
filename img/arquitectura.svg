@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" class="diagram" role="img" aria-label="Arquitectura del dominio o2security.com: controlador de dominio, servidores de CyberArk y reenviadores DNS" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Arquitectura del dominio o2security.com</title>
+<style>
+.diagram{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.frame{fill:#0b1422;stroke:#263850;stroke-width:1.2}
+.gridline{stroke:#24364b;stroke-width:.7;opacity:.35}
+.group{fill:#101e30;stroke:#2c4562;stroke-width:1.5}
+.node{fill:#14253b;stroke:#39526e;stroke-width:1.5}
+.dc{fill:#14253b;stroke:#50d9c5;stroke-width:1.8}
+.title{font-size:19px;font-weight:700;fill:#edf5ff}
+.big{font-size:22px;font-weight:700;fill:#edf5ff}
+.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:700;fill:#9fb5cc}
+.ip{font-size:15px;font-family:Consolas,Menlo,monospace;fill:#b7cce2}
+.host{font-size:15px;font-weight:550;fill:#d4e4f4}
+.pill{fill:#193e3c}.pilltext{font-size:12px;font-weight:700;fill:#8cf4cd;letter-spacing:.3px}
+.tag{fill:#26394e}.tagtext{font-size:10px;font-weight:700;fill:#b4cce3;letter-spacing:.6px}
+.path{fill:none;stroke-width:2.5;stroke-linecap:round}
+.dom{stroke:#50d9c5}.ext{stroke:#6b819b;stroke-dasharray:7 8}.fwd{stroke:#ffb36c}
+.flow{fill:none;stroke:#b9fff1;stroke-width:4;stroke-linecap:round;stroke-dasharray:3 23;animation:flow 1.1s linear infinite}
+.flow.o{stroke:#ffd9b0}.flow.g{stroke:#c9d6e6;animation-duration:1.6s}
+.flow.r{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-52}}
+.label{fill:#c4d7e9;font-size:13px;font-weight:600}
+.small{fill:#96adc5;font-size:12px}
+.status{fill:#44dfb5;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.flow,.status{animation:none}}
+</style>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" class="gridline" fill="none"/></pattern>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#50d9c5"/></marker>
+<marker id="am" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8193aa"/></marker>
+<marker id="ao" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#ffb36c"/></marker>
+</defs>
+<rect x="1" y="1" width="1198" height="498" rx="20" class="frame"/>
+<rect x="1" y="1" width="1198" height="498" rx="20" fill="url(#grid)"/>
+<text x="34" y="38" class="eyebrow">SERVIDORES DE CYBERARK</text>
+<text x="600" y="38" text-anchor="middle" class="eyebrow">CONTROLADOR DE DOMINIO</text>
+<text x="1039" y="38" text-anchor="middle" class="eyebrow">SALIDA E IDIRA</text>
+
+<!-- Conexiones al DC -->
+<path class="path dom" d="M294 113H465" marker-end="url(#ar)"/><path class="flow" d="M296 113H457"/>
+<path class="path dom" d="M294 205H465" marker-end="url(#ar)"/><path class="flow" d="M296 205H457"/>
+<path class="path ext" d="M294 297H465" marker-end="url(#am)"/><path class="flow g" d="M296 297H457"/>
+<path class="path ext" d="M294 389H465" marker-end="url(#am)"/><path class="flow g" d="M296 389H457"/>
+<text x="379" y="99" text-anchor="middle" class="label">LDAP · Kerberos · DNS</text>
+<text x="379" y="191" text-anchor="middle" class="label">LDAP · Kerberos · DNS</text>
+<text x="379" y="283" text-anchor="middle" class="label">Registro DNS</text>
+<text x="379" y="375" text-anchor="middle" class="label">Registro DNS</text>
+
+<!-- Columna izquierda -->
+<rect x="26" y="62" width="268" height="380" rx="15" class="group"/>
+<g><rect x="39" y="74" width="242" height="78" rx="10" class="node"/>
+<text x="55" y="101" class="title">PVWA y CPM</text><text x="55" y="126" class="ip">192.168.100.32</text>
+<rect x="196" y="86" width="72" height="20" rx="5" class="pill"/><text x="232" y="100" text-anchor="middle" class="pilltext" font-size="10">DOMINIO</text></g>
+<g><rect x="39" y="166" width="242" height="78" rx="10" class="node"/>
+<text x="55" y="193" class="title">PSM</text><text x="55" y="218" class="ip">192.168.100.33</text>
+<rect x="196" y="178" width="72" height="20" rx="5" class="pill"/><text x="232" y="192" text-anchor="middle" class="pilltext" font-size="10">DOMINIO</text></g>
+<g><rect x="39" y="258" width="242" height="78" rx="10" class="node"/>
+<text x="55" y="285" class="title">Vault principal</text><text x="55" y="310" class="ip">192.168.100.31</text>
+<rect x="196" y="270" width="72" height="20" rx="5" class="tag"/><text x="232" y="284" text-anchor="middle" class="tagtext">FUERA</text></g>
+<g><rect x="39" y="350" width="242" height="78" rx="10" class="node"/>
+<text x="55" y="377" class="title">DR Vault</text><text x="55" y="402" class="ip">192.168.100.34</text>
+<rect x="196" y="362" width="72" height="20" rx="5" class="tag"/><text x="232" y="376" text-anchor="middle" class="tagtext">FUERA</text></g>
+
+<!-- DC -->
+<rect x="465" y="62" width="270" height="380" rx="15" class="dc"/>
+<circle cx="488" cy="89" r="5" class="status"/><text x="503" y="94" class="small">Disponible</text>
+<text x="484" y="138" class="big">O2SECURITYDC01</text>
+<text x="484" y="166" class="ip">192.168.100.30</text>
+<text x="484" y="190" class="small">Windows Server 2025 · o2security.com</text>
+<path d="M484 210H716" stroke="#39526e"/>
+<rect x="484" y="226" width="232" height="34" rx="7" class="pill"/><text x="600" y="248" text-anchor="middle" class="pilltext">AD DS · CATÁLOGO GLOBAL</text>
+<rect x="484" y="270" width="232" height="34" rx="7" class="pill"/><text x="600" y="292" text-anchor="middle" class="pilltext">DNS · ZONA DIRECTA E INVERSA</text>
+<rect x="484" y="314" width="232" height="34" rx="7" class="pill"/><text x="600" y="336" text-anchor="middle" class="pilltext">FUENTE DE HORA DEL DOMINIO</text>
+<rect x="484" y="358" width="232" height="34" rx="7" class="pill"/><text x="600" y="380" text-anchor="middle" class="pilltext">NIVEL FUNCIONAL 2016</text>
+
+<!-- Derecha: reenviadores -->
+<path class="path fwd" d="M735 150H904" marker-end="url(#ao)"/><path class="flow o" d="M737 150H896"/>
+<text x="819" y="136" text-anchor="middle" class="label">Nombres externos</text>
+<text x="819" y="171" text-anchor="middle" class="small">DNS 53 · reenvío</text>
+<rect x="904" y="62" width="270" height="178" rx="15" class="node"/>
+<text x="923" y="98" class="title">Reenviadores DNS</text>
+<g class="ip" font-size="14"><text x="923" y="128">1.0.0.1</text><text x="923" y="153">8.8.8.8</text><text x="923" y="178">9.9.9.9</text><text x="923" y="203">208.67.222.222</text></g>
+<g class="small" text-anchor="end"><text x="1155" y="128">Cloudflare</text><text x="1155" y="153">Google</text><text x="1155" y="178">Quad9</text><text x="1155" y="203">OpenDNS</text></g>
+
+<!-- Derecha: IDIRA -->
+<path class="path dom" d="M735 340H904" marker-end="url(#ar)"/><path class="flow" d="M737 340H896"/>
+<text x="819" y="326" text-anchor="middle" class="label">Objetos para el PAM</text>
+<rect x="904" y="256" width="270" height="186" rx="15" class="node"/>
+<text x="923" y="290" class="title">OU IDIRA</text>
+<g class="small" font-size="13"><text x="923" y="320">Servidores</text><text x="923" y="346">Usuarios</text><text x="923" y="372">Grupos</text><text x="923" y="398">CuentasServicio</text></g>
+<g class="ip" font-size="13" text-anchor="end"><text x="1155" y="320">equipos</text><text x="1155" y="346">4 de prueba</text><text x="1155" y="372">6 de rol</text><text x="1155" y="398">5 técnicas</text></g>
+
+<circle cx="37" cy="472" r="5" fill="#50d9c5"/><text x="50" y="476" class="small">Miembro del dominio</text>
+<path d="M200 472H225" stroke="#8193aa" stroke-width="2.5" stroke-dasharray="5 5"/><text x="235" y="476" class="small">Fuera del dominio, solo registro DNS</text>
+<circle cx="530" cy="472" r="5" fill="#ffb36c"/><text x="543" y="476" class="small">Reenvío a internet</text>
+<text x="1166" y="476" text-anchor="end" class="small">Esquema lógico · no es monitoreo en vivo</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiMTcyMGVlNy0zMTk4LTQxZWQtYjNmMC1lZmIzOGRmNTZlMjQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLKyoNJ2tAjkjUf290IAj7YAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxYmRkZmI4Zi01YTM0LTQ1MmMtYmQwZC05NTZmNjAxYzIxZGZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo5zlVsvUrS2SiJCoBAihKIwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFP8QIq5KrnulEsSj5hFHdWrrHI2z6c7CPb5mMg/3jICkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaE+rxUKLveA1hZzlpLTe5dsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEBVOF7TbXTtoiH9FmWsEAFAV4CzjPupfQcvuvNE1eW5ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR+LZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIxNzIwZWU3LTMxOTgtNDFlZC1iM2YwLWVmYjM4ZGY1NmUyNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzZjcyZDExLTJjYjMtNGNkYi04OGVjLWRlZGM5ZmE4ODNlYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAU/xAirkque6USxKPmEUd1auscjbPpzsI9vmYyD/eMgKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIJ0vtRdpRk0pFVlRgF7hEsxVGszzSL+9fInpxLZY49OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggA0x6w8tg9rjIWe518zP7EWeqqHRBj2InluPN1uqGvt10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNWZE7tTo1L6sM/Abc8dOFu8rfMNqn1GDq24yoU/ShjRyErx9MwpQL8/RdkKcTPj7T9RCjikeFCfTeHWPXCSDak=</c2pa:manifest></metadata></svg>

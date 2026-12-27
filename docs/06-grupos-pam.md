@@ -1,5 +1,7 @@
 # Paso 6. OU y grupos de seguridad para el PAM
 
+<sub>Paso 6 de 8 · [Índice](../README.md#pasos)</sub>
+
 Con la base de `IDIRA` lista, agregué dos OU más: una para los grupos de seguridad y otra para las cuentas de servicio. La cuenta que usa el PAM para conectarse a los servidores y rotar contraseñas tiene permisos altos, así que conviene tenerla separada de los usuarios normales para poder auditarla y aplicarle políticas propias.
 
 ```
@@ -47,8 +49,11 @@ Get-ADGroup -SearchBase "OU=Grupos,OU=IDIRA,DC=o2security,DC=com" -Filter * |
 
 Los seis grupos quedaron como globales de seguridad dentro de `OU=Grupos`.
 
-![Grupos creados](../img/06-grupos.png)
-
+<p align="center"><img src="../img/06-grupos.png" width="820" alt="Grupos creados"><br><sub>Grupos creados</sub></p>
 Así quedó la OU `IDIRA` con sus cuatro sub-OU:
 
-![Estructura final de IDIRA](../img/06-estructura-final.png)
+<p align="center"><img src="../img/06-estructura-final.png" width="820" alt="Estructura final de IDIRA"><br><sub>Estructura final de IDIRA</sub></p>
+
+---
+
+<sub>[← Unidad organizativa IDIRA](05-ou-idira.md) · [Índice](../README.md#pasos) · [Política de contraseñas y cuentas técnicas del PAM →](07-cuentas-tecnicas.md)</sub>
